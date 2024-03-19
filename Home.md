@@ -1,47 +1,195 @@
-![wiki-logo](wiki/images/fc3d6a24-3f65-4e96-a91f-b7d1aa568523.png)
+Your new community enhanced experience for X1 and X1C printers
 
-# Welcome to X1Plus!
+<img src="images/a9165ae5-4e8b-4ee2-8bcc-b02ee74d3ed9.png" width=60%>
 
-X1Plus is an open source custom firmware distribution for the Bambu Lab X1 series of printers, offering enhancements like:
-* Custom splash screen graphics
-* Visualizers for bed mesh calibration and input shaper calibration
-* A screen lock, including an optional passcode
-* Custom actions for the hardware buttons
-* An on-screen G-code and shell console
-* Extensive statistics for printer and filament usage
-* SSH access to the underlying Linux system
-* Improvements to system performance
 
-**X1Plus is not affiliated with Bambu Lab, and none of the X1Plus team works for or represents Bambu Lab.**
+# Important Information
+## Upgrading X1Plus
+Following initial install of X1Plus, if you wish to continue to use custom firmware, never use the OEM firmware or Bambu Handy to upgrade or downgrade your firmware.
+If you ever use the OEM firmware or Bambu Handy to perform future upgrades or downgrades on your printer then it may be possible for the manufacturer to stop installation of custom firmware. Only perform upgrades in the ways recommended below:
+### .x1p upgrade method
+X1Plus upgrade files are provided in .x1p format (eg. *1.0.x1p* ) and can simply be copied to the root of your micro SD card (ideally via FTP/SFTP) and then on reboot, select "Startup Options", then "Start X1Plus installer", and select the appropriate file version from the drop-down menu.<br />
+New .x1p versions can be found [here](https://github.com/X1Plus/X1Plus/releases)
 
-## Why install X1Plus?
+### Desktop installer
+Similar to the initial install of X1Plus, it will soon be possible to use a desktop installer to update to the latest version.
 
-An excellent question! What are the benefits and risks of installing X1Plus on your printer?
+## SD Card Handling
+X1Plus runs directly off your micro SD card. When booted into X1Plus, never remove your micro SD card. The SD “Format” button in the UI has been removed from X1Plus so you do not inadvertently wipe your running X1Plus install!
 
-X1Plus is to your printer what jailbreaking is to a smartphone.  It allows end users to modify the firmware as they desire, and to add or improve features and functionality over what the original manufacturer has implemented.  It provides enhanced access and control over what your printer does, and extra visibility into its internal operations.
+If your normal printing workflow involves removing the micro SD card to transfer files to your printer, we'd recommend using FTP/SFTP instead, or only transferring files while your printer is powered off.
 
-Currently, X1Plus offers quality of life enhancements that give you better control over tuning the performance of your printer, including those listed above.  In the future, we would like to add more features, including wired ethernet support, views from the toolhead camera, and web interfaces.  With an open firmware, printer features can be more directly driven by the needs and desires of the community, and you yourself can also write the features you wish to see.
+### Consider keeping several SD card installs of X1Plus around
+As anyone used to using Raspberry Pis knows, micro SD cards are not always particularly reliable and can sometimes fail with no little notice, or in weird ways. You can mitigate against these issues by using high endurance or industrial cards, but it may be prudent to have more than one card with X1Plus installed on it.
 
-If you're still unsure, we like [Michael from Teaching Tech's explanation](https://www.youtube.com/watch?v=Oio2ibz7rMw) of how custom firmware fits into the X1 ecosystem!
 
-## Risks
+# OEM Features and OEM User Guide
+Due to minor changes to OEM features, our documentation here may overlap or vary slightly from Bambu's OEM documentation, but for reference that's available [here](https://wiki.bambulab.com/en/x1/manual).
+We would recommend still reading the guides and documentation from Bambu Lab even if you plan to run CFW full time. Features which do not really differ from OEM firmware are not mentioned in this guide.
 
-We have tried to make X1Plus as safe as possible for your printer, but any time you install custom firmware on any device, you take on some risks.  With a mechatronic device with a heated nozzle that can reach 300°C and an XY gantry that can accelerate at 20,000 mm/s^2, it is especially worth thinking about the trustworthiness of programs that you will run!  Obviously, we think that we are trustworthy, but X1Plus gives you new opportunities to change the inner workings of your printer, and to install other software -- including in ways that can affects its fundamental safety.  **When you install X1Plus, you take on these risks entirely; X1Plus comes with NO WARRANTY, EXPRESS OR IMPLIED, and NO GUARANTEE OF FITNESS FOR ANY PARTICULAR USE.**
+# X1Plus Features
+## Settings - General
+<img src="images/dad43b9f-4709-4e97-be73-9c04781d24f0.png" width=60%>
 
-As with installing custom firmware on any other device you own, it can also be fundamentally possible to "brick" your printer, where it ends up in a difficult to recover state.  Almost all failure states are technically possible to recover from, but some are considerably more difficult than others.  In the event of your AP board ending up in a state that you are not capable of recovering from, it may not be possible to purchase a replacement AP board from Bambu Lab.  The X1Plus team will endeavor to assist with recovery in such a situation, but success cannot be guaranteed.  So far, no printers in testing have ended up in an unrecoverable or "bricked" state, but the risk still exists.
+On this page, there are a number of quality of life improvements made to the OEM firmware.
+### Network Section
+- Network: Bambu Cloud
+  - Printer has full access to the internet + bambu cloud. All outbound connections are allowed.
+- Network: LAN
+  - Printer connections are restricted to LAN by software-based permission checks performed internally within the firmware.
+- Network: LAN + shield
+  - An enhancement to LAN mode that uses linux iptables to block outbound connections from the printer. Outbound UDP (for example, DNS, NTP and SSDP) and outbound ICMP are not blocked. The purpose behind this enhancement is to block outbound connections at the OS level, so even software bugs or malware would not be able to establish outbound connections.
 
-Finally, printers running custom firmware may also not be eligible for support from the manufacturer or retailer.  If you encounter a problem with your printer and need support, the manufacturer or retailer may decline to provide it if you are running X1Plus.
+### Enable SSH Server
+This is used to toggle the SSH server as well as rotate the SSH password. The 	user for SSH is ‘root’. The SSH server is disabled by default.
 
-## How X1Plus works
+### Firmware Version
+In this screen you can see all of the firmware versions for individual components of the machine. You can tap on each item for more information and to see the hardware revision for that component (if applicable).
 
-X1Plus is based on Bambu Lab's stock firmware and runs on the AP (application processor) board.  None of the work done on X1Plus so far directly changes how the motion system is controlled, as this is handled by a separate processor on the MC (motion controller) board.  (If you're familiar with other open source FDM projects, X1Plus is more closely analogous to Octoprint, rather than Klipper or Marlin.) In the future X1Plus may also make modifications to the printer's motion control programming, but at present this is out-of-scope of the project.
+<img src="images/53cd32f8-6164-43a9-a113-1288664ec6ea.png" width=60%>
 
-X1Plus modifies the internal firmware to install a bootloader stub, which checks for the presence of custom firmware on an installed MicroSD card.  If a bootable MicroSD card is present, X1Plus restarts the printer from the firmware on that card.  You can always return to the OEM firmware through the X1Plus boot menu.  Because X1Plus is running from the MicroSD card, you should never remove the card while the printer is powered on; you can still use the card for file storage, but these files either need to managed via the printer/FTP, or externally while the printer is switched off.  If you normally use your printer by removing the MicroSD card to transfer files, you will need to change your workflow while using X1Plus.
+### Screen Lock
+<img src="images/8d9563e6-6983-49a9-b078-eeb16ca2638c.png" width=60%>
 
-Hopefully this helps you decide if you want to install X1Plus.  If you'd like to continue, follow the links below!
+The screen lock provides a low-security anti-tamper option for curious hands, public spaces etc.
+- Screen Saver Only
+  - Provides simply a screensaver, similar to stock
+- Swipe to unlock
+  - Classic swipe-to-unlock mode
+- Passcode
+  - Basic numerical password protected lock screen
+  - Once you've set a passcode, you can unset it by clicking to set it again and not entering a code.
+  - If you ever forget your screen lock passcode, you can reset it using the ‘Reset X1Plus settings’ in the bootloader menu.
 
-# Sounds good! Now what?
+### Device Info
+- In here you can see various statistics for your printer and AMS units (if attached). This data can be helpful when determining when to replace the consumables within your AMS.
+- You can also tell your printer that you've lubricated your lead screws (even if you haven't and you're called Joel)
 
-Ready to get started?  Check out the [installation guide](Installation-Guide) or [user manual](User-Manual)!
+<img src="images/77ed4ca1-2b79-4485-be08-4156a82ef288.png" width=60%>
 
-You can also join us on the official [X1Plus Discord Server](https://discord.gg/4SfCufp6SB)
+## Settings - Tools
+<img src="images/5522d8eb-efe9-4f2d-a043-3f5964dcaaa8.png" width=60%>
+
+### Bed Mesh Calibration
+On this page you can run a bed mesh calibration routine (in a similar manner to you can on OEM firmware before a print), but you can also then visualise the measured data to assist with tramming or to establish whether there your bed is warped.
+If this routine shows that your bed is out of tram, you can run the guided tramming routine to level correct this. This may be needed after the replacement of a heatbed sensor, or a complete bed.
+
+<img src="images/5830a98d-cbce-4a5d-ba51-71ef0ba7f608.png" width=60%>
+
+
+<img src="images/89da33a5-20be-4f35-9445-8dd1abfd126d.png" width=60%>
+
+
+### Vibration Compensation
+The Vibration Compensation (also known as input shaper) is used to identify resonant frequencies in the printer’s motion system and apply a shaped output of the printers movements in order to reduce ‘ghosting’ on prints. Calibration is done automatically and the data is exported and viewed as a graph. Major shifts in resonant frequencies without relocation can indicate that your printer requires maintenance. The compensation routine within the custom firmware uses a slightly altered frequency range vs stock firmware because this altered range appears to result in a greater calibration success rate.
+
+<img src="images/2bab5c48-c819-4cf1-a5e6-1fe5b81dbba4.png" width=60%>
+
+<img src="images/9adca155-c337-465d-8bff-abb663eb1784.png" width=60%>
+
+### On-Screen Console
+This is a built-in terminal providing root shell access to the printer via on-screen keyboard, as well as a console for sending live G-Code commands.
+As all shell commands are sent as root, it's quite easy to cause irrecoverable damage to the printer firmware, so be very careful.
+
+<img src="images/d9959ae8-feed-4201-b843-177dcf95976f.png" width=60%>
+
+<img src="images/1f45797a-5b56-44e7-a3cb-044fc2b2a612.png" width=60%>
+
+
+## Tools -> Hardware
+<img src="images/6f17d566-b424-4aee-9767-bfaab71ca8af.png" width=60%>
+
+### Interface - Buttons
+Here you can re-map the physical buttons on the top of the printer to perform custom actions. 
+
+Two actions for each button can be saved, and the duration of the button press determines which action is executed. A "short press" is detected when either the e-stop or power button is held down less than 850 milliseconds, while a "long press" is any button press that's held down for over 850 milliseconds.
+
+X1Plus sets the following actions as defaults for the power and e-stop buttons:
+> `Power button`\
+> Short Press: Toggle LCD\
+> Long Press: Reboot\
+> `E-stop button`\
+> Short Press: Pause print\
+> Long Press: Abort print
+
+You can adjust each of these settings, and the changes to the defined actions take effect immediately. Please note that the e-stop button functions differently than it does on stock firmware, and it will immediately abort your print rather than displaying a dialog box asking if you want to abort. 
+
+The "Set Temp" action will only be run if the printer is not running a print or calibration sequence. Each button can be mapped to set the bed or nozzle temperature to the value specified. 
+
+The "Run Macro" action allows you to run a Gcode file or a Python script with a button press. To test this feature, a sample macro is provided in `/usr/etc/macros/preheat.py`. Any changes you make to this script will be overwritten when you update X1Plus, so it is recommended to store your macros on your SD card. The sample macro lifts the build plate up to the toolhead and enables the bed heater and fans, and then it will monitor chamber temperature until it reaches 45°C (or the temperature you have set). 
+
+## Personalization
+
+### Home Screen, Printing Screen, and Screenlock images:
+You may personalize both the home screen, printing progress screen, and screenlock images by uploading files to your SD card to the default filepaths listed below or to custom filepaths which can be defined in `/config/screen/printer.json`. 
+
+Home screen image:\
+_Default:_ `/x1plus/printers/<serialnumber>/images/home.png`\
+_Custom:_ `cfw_home_image`
+
+Printing progress screen image:\
+_Default:_ `/x1plus/printers/<serialnumber>/images/printing.png`\
+_Custom:_ `cfw_print_image`
+
+Lock screen image:\
+_Default:_ `/x1plus/lockscreen.png`\
+_Custom:_  `cfw_lockscreen_image`
+
+Images with a transparent background are recommended. Aspect ratios are preserved, but if an image with a large filesize is selected, this can create lag in the UI, so it is recommended to scale file sizes down ahead of time. 
+
+### Lock Screen
+You can also add text and imagery to the X1Plus lock screen, see [*Screen Lock*](#screen-lock)
+
+# Advanced Features
+## Quick Boot
+If you want to skip the X1Plus boot prompt during startup and boot right into X1Plus, you can enable this by placing an empty file with the name "quick-boot" (minus quotes) in the directory x1plus/printers/\<serialnumber>/ on the SD card. Upon bootup, if no new .x1p update files are found on the root of the SD card, the printer will boot right into X1Plus. Note that if uninstalled .x1p files are found on the root of the SD card, you will be shown the normal startup menu.
+
+## eMMC backup
+You can backup the contents of your emmc to SD card by placing an empty file with the name “dump-emmc” (minus quotes) in the directory x1plus/printers/\<serialnumber>/ on the SD card. Upon bootup, the emmc will be backed up to a file named emmc.bin in the same directory. Approximately 3.7gb of free space on the SD card will be required and the process will take 5-10 minutes. The idea with an emmc backup is that tools may be developed in the future to allow even severely bricked printers to be recovered using an emmc backup image.
+
+## VNC control
+VNC control of your printer permits remote control of functions that are only accessible via the printer's screen. You can also take screenshots of UI elements or faults using this method.
+SSH login to the printer and run the script 
+` /usr/bin/start_bbl_screen_vnc.sh ` and you can connect to the printer with a VNC client on the default port 5900. Screen responsiveness will be relatively slow due to the slow wifi speed, although this is still improved compared to stock firmware.
+
+<img src="images/08239947-6ee3-413d-a6ac-6ae1331791c2.png" width=60%>
+
+
+## Custom NTP Time Server
+X1Plus will accept and use NTP time servers provided to it via DHCP option 42.
+You can use the command `ntpq -p` from the terminal to confirm that this is working.
+Correct time is not critically important on the X1 series of printers, but without it, anything that gives a time (eg. calibration results) may not display correctly. A local network NTP server can facilitate correct time without giving the printer direct access to the internet.
+
+<img src="images/db2b44bb-21aa-42ec-8cab-ccccf1e97c59.png" width=60%>
+
+## Bootloader Menu
+
+<img src="images/b329a34a-8aa9-4284-a0c8-72c6e126ada5.png" width=60%>
+
+- Start X1Plus from SD card
+  - Loads the X1Plus you have installed on the currently inserted SD card
+
+- Start X1Plus installer
+  - The preferred method for upgrading your X1Plus installations. Place the latest .x1p file in the root of the SD card and use this option.
+
+<img src="images/0c12415d-3c27-48a7-9427-9a7a5298770b.png" width=60%>
+
+- Reset X1Plus Settings
+  - Resets X1Plus-specific configuration settings to default. For example resets the screen lock PIN.
+
+<img src="images/aaa2f0a7-a4ff-4a2b-8ca9-d120e7622cb1.png" width=60%>
+
+- Emergency Recovery Console
+  - Starts up a number of features (ssh, serial console, etc) intended to allow troubleshooting and repair of a broken X1Plus bootloader. EXTREMELY DANGEROUS! It is very easy to permanently brick your printer using the recovery console.
+
+<img src="images/28be6201-faf4-42f2-9938-b8806350fe45.png" width=60%>
+
+- Start built-in firmware with updater disabled
+  - If you absolutely need to boot into the OEM firmware, this option will try to disable the OEM update function to prevent inadvertently erasing the bootloader and losing your ability to run or install X1Plus. Still, tread with extreme caution when running the OEM firmware, operating in LAN mode and avoiding use of Bambu Handy is still highly recommended.
+
+<img src="images/e0cc77fd-85c0-48e3-ad06-0c5700797ff9.png" width=60%>
+
+- Start built-in firmware unmodified
+  - Can be dangerous if you intend to retain your ability to run or install X1Plus. Not generally recommended.
+
+<img src="images/297594c2-a8c7-42f8-9f01-b3a92c6ce450.png" width=60%>
