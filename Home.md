@@ -162,6 +162,16 @@ Correct time is not critically important on the X1 series of printers, but witho
 
 <img src="images/db2b44bb-21aa-42ec-8cab-ccccf1e97c59.png" width=60%>
 
+## Toolhead camera access
+
+It's worth noting that this camera was previously inaccessible to end-users, which is what makes it particularly exciting now.
+
+⚠ However, it's important to be aware that executing this script will stop the GUI on the LCD screen, and you may have to reboot your printer to return to the normal screen. Proceed with caution. ⚠
+
+Executing the script located at `/usr/bin/camera_debug.sh` enables real-time viewing of images from webcams. Option 10, in particular, streams video from the second webcam positioned near the Lidar sensor to the LCD screen. The image will be displayed in a small rectangle and may appear very dark, potentially appearing entirely black on the screen. Activating the Nozzle LED beforehand from the Gcode Terminal on the printer's LCD GUI could be helpful in such situations.
+
+Currently, this feature may not seem very useful. However, it holds potential for creating interesting timelapses or videos in the future.
+
 ## Bootloader Menu
 
 <img src="images/b329a34a-8aa9-4284-a0c8-72c6e126ada5.png" width=60%>
