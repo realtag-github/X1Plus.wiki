@@ -173,7 +173,7 @@ Executing the script located at `/usr/bin/camera_debug.sh` enables real-time vie
 Currently, this feature may not seem very useful. However, it holds potential for creating interesting timelapses or videos in the future.
 
 ## Screen service restart
-
+`/etc/init.d/S99screen_service restart`
 
 
 ## Bootloader Menu
