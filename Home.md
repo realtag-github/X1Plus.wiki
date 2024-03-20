@@ -205,8 +205,10 @@ It is still recommended to reboot your printer after running those scripts to en
   - If you absolutely need to boot into the OEM firmware, this option will try to disable the OEM update function to prevent inadvertently erasing the bootloader and losing your ability to run or install X1Plus. Still, tread with extreme caution when running the OEM firmware, operating in LAN mode and avoiding use of Bambu Handy is still highly recommended.
 
 <img src="images/e0cc77fd-85c0-48e3-ad06-0c5700797ff9.png" width=60%>
+![photo_2024-03-19_19-38-23](https://github.com/realtag-github/X1Plus/assets/164079825/6f5cc155-c74b-4a39-a439-2fd1ddd5559d)
 
 - Start built-in firmware unmodified
   - Can be dangerous if you intend to retain your ability to run or install X1Plus. Not generally recommended.
 
 <img src="images/297594c2-a8c7-42f8-9f01-b3a92c6ce450.png" width=60%>
+
